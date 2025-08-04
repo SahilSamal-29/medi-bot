@@ -2,10 +2,10 @@ import os
 from openai import OpenAI
 from dotenv import load_dotenv
 
-def configure():
-    load_dotenv()
+load_dotenv(dotenv_path="c:/Users/samal/Python/medi-bot/.env")
+print("DEBUG: GROQ_API_KEY from env:", os.environ.get("GROQ_API_KEY"))
 
-api_key = os.environ.get("GROQ_API_KEY")
+api_key = os.getenv('GROQ_API_KEY')
 if not api_key:
     print("Error: GROQ_API_KEY not set in environment.")
     exit(1)
